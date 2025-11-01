@@ -1,0 +1,27 @@
+﻿<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="300" d:DesignHeight="450" Width="300" Height="450"
+        x:Class="OnlineShop.CheckoutWindow" Background="{DynamicResource PrimaryDarkBrush}"
+        Title="CheckoutWindow">
+<StackPanel Margin="20" Spacing="12">
+
+        <TextBlock Text="Оформление заказа" Foreground="{DynamicResource TextLight}" Classes="header" HorizontalAlignment="Center"/>
+
+        <TextBlock Text="Выберите способ оплаты:" Foreground="{DynamicResource TextLight}"/>
+        <ComboBox x:Name="PaymentMethodCb" SelectionChanged="PaymentMethodCb_SelectionChanged" HorizontalAlignment="Center" Width="200"/>
+
+        <StackPanel x:Name="CardFieldsPanel" Spacing="8" IsVisible="False">
+            <TextBlock Text="Номер карты" Foreground="{DynamicResource TextLight}"/>
+            <TextBox x:Name="CardNumberTb" Classes="Field"/>
+
+            <TextBlock Text="Срок действия (MM/YY)" Foreground="{DynamicResource TextLight}"/>
+            <TextBox x:Name="CardExpiryTb" Classes="Field"/>
+
+            <TextBlock Text="CVV" Foreground="{DynamicResource TextLight}"/>
+            <TextBox x:Name="CardCvvTb" Classes="Field"/>
+        </StackPanel>
+
+        <Button Content="Оплатить" HorizontalAlignment="Center" Width="200" x:Name="PayBtn" Click="PayBtn_Click"/>
+    </StackPanel></Window>

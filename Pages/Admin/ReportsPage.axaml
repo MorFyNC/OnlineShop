@@ -1,0 +1,42 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:local="using:OnlineShop"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="OnlineShop.ReportsPage">
+    <DockPanel Margin="12" LastChildFill="True">
+
+        <StackPanel Orientation="Horizontal" DockPanel.Dock="Top" Spacing="12" Margin="0,0,0,12">
+            <TextBlock Text="С:" VerticalAlignment="Center" Foreground="{DynamicResource TextLightBrush}"/>
+            <DatePicker Name="StartDatePicker"/>
+            <TextBlock Text="По:" VerticalAlignment="Center" Foreground="{DynamicResource TextLightBrush}"/>
+            <DatePicker Name="EndDatePicker"/>
+            <Button Content="Сгенерировать отчет" Width="180" Click="GenerateBtn_Click"/>
+        </StackPanel>
+
+        <DataGrid x:Name="OrdersDg"
+                  AutoGenerateColumns="False"
+                  HeadersVisibility="Column"
+                  GridLinesVisibility="None"
+                  SelectionMode="Single"
+                  CanUserResizeColumns="True"
+                  CanUserSortColumns="True"
+                  Background="{DynamicResource PrimaryDarkBrush}"
+                  Foreground="{DynamicResource TextLightBrush}"
+                  RowBackground="#2b2b2b"
+                  BorderBrush="Transparent"
+                  HorizontalAlignment="Stretch"
+                  VerticalAlignment="Stretch"
+                  x:DataType="local:ReportsPage" ItemsSource="{Binding Orders}">
+
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="ID" Binding="{Binding Id}" IsReadOnly="True"/>
+                <DataGridTextColumn Header="Пользователь" Binding="{Binding User.Fullname}" IsReadOnly="True"/>
+                <DataGridTextColumn Header="Дата" Binding="{Binding CreatedAt}" IsReadOnly="True"/>
+                <DataGridTextColumn Header="Сумма" Binding="{Binding TotalPrice}" IsReadOnly="True"/>
+                <DataGridTextColumn Header="Количество товаров" Binding="{Binding ItemsQuantity}" IsReadOnly="True"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+    </DockPanel></UserControl>

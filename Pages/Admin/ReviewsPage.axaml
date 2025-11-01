@@ -1,0 +1,44 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:local="using:OnlineShop"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="OnlineShop.ReviewsPage">
+  <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Orientation="Horizontal" Grid.Row="0" Spacing="12" Margin="0,0,0,12">
+            <Button Content="Добавить" Width="120" x:Name="AddBtn" Click="AddBtn_Click"/>
+            <Button Content="Изменить" Width="120" x:Name="EditBtn" Click="EditBtn_Click"/>
+            <Button Content="Удалить" Width="120" x:Name="DeleteBtn" Click="DeleteBtn_Click"/>
+        </StackPanel>
+
+        <DataGrid x:Name="ReviewsDg" Grid.Row="1"
+                  AutoGenerateColumns="False"
+                  HeadersVisibility="Column"
+                  GridLinesVisibility="None"
+                  SelectionMode="Single"
+                  CanUserResizeColumns="True"
+                  CanUserSortColumns="True"
+                  Background="{DynamicResource PrimaryDarkBrush}"
+                  Foreground="{DynamicResource TextLightBrush}"
+                  RowBackground="#2b2b2b"
+                  BorderBrush="Transparent"
+                  HorizontalAlignment="Stretch"
+                  VerticalAlignment="Stretch"
+                  x:DataType="local:ReviewsPage" ItemsSource="{Binding Reviews}">
+
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="ID" Binding="{Binding Id}" IsReadOnly="True"/>
+                <DataGridTextColumn Header="Пользователь" Binding="{Binding User.Fullname}" IsReadOnly="True"/>
+                <DataGridTextColumn Header="Продукт" Binding="{Binding Product.Name}" IsReadOnly="True"/>
+                <DataGridTextColumn Header="Оценка" Binding="{Binding Rating}" IsReadOnly="True"/>
+                <DataGridTextColumn Header="Дата" Binding="{Binding CreatedAt}" IsReadOnly="True"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+    </Grid></UserControl>

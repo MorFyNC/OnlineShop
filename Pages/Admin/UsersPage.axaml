@@ -1,0 +1,40 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:data="using:OnlineShop.Data"
+             xmlns:local="using:OnlineShop"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="OnlineShop.UsersPage"
+             Background="{DynamicResource PrimaryDarkBrush}">
+<Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Spacing="8" Grid.Row="0" Margin="0,0,0,8">
+            <Button Content="Добавить" x:Name="AddBtn" Click="AddBtn_Click"/>
+            <Button Content="Изменить" x:Name="EditBtn" Click="EditBtn_Click"/>
+            <Button Content="Удалить" x:Name="DeleteBtn" Click="DeleteBtn_Click"/>
+        </StackPanel>
+
+        <DataGrid x:Name="UsersDataGrid" Grid.Row="1"
+                  AutoGenerateColumns="False"
+                  CanUserResizeColumns="True"
+                  CanUserSortColumns="True"
+                  GridLinesVisibility="Horizontal"
+                  Foreground="{DynamicResource TextLightBrush}"
+                  SelectionMode="Single"
+                  x:DataType="local:UsersPage" ItemsSource="{Binding Users}">
+
+            <DataGrid.Columns>
+                <DataGridTextColumn IsReadOnly="True" Header="ID" Binding="{Binding Id}" Width="1*"/>
+                <DataGridTextColumn IsReadOnly="True" Header="Логин" Binding="{Binding Login}" Width="2*"/>
+                <DataGridTextColumn IsReadOnly="True" Header="ФИО" Binding="{Binding Fullname}" Width="3*"/>
+                <DataGridTextColumn IsReadOnly="True" Header="Дата создания" Binding="{Binding CreatedAt}" Width="2*"/>
+                <DataGridCheckBoxColumn IsReadOnly="True" Header="Админ" Binding="{Binding IsAdmin}" Width="1*"/>
+            </DataGrid.Columns>
+        </DataGrid>
+    </Grid>
+</UserControl>

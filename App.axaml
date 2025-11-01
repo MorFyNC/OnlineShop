@@ -1,0 +1,274 @@
+﻿<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="OnlineShop.App"
+             RequestedThemeVariant="Default">
+             <!-- "Default" ThemeVariant follows system theme variant. "Dark" or "Light" are other available options. -->
+
+    <Application.Resources>
+		<Color x:Key="PrimaryDark">#151818</Color>
+        <Color x:Key="Accent">#FBD61C</Color>
+        <Color x:Key="TextLight">AntiqueWhite</Color>
+        <SolidColorBrush x:Key="HighlightBrush" Color="#D2B48C"/>
+        <SolidColorBrush x:Key="PrimaryDarkBrush" Color="#151818"/>
+        <SolidColorBrush x:Key="AccentBrush" Color="#FBD61C"/>
+        <SolidColorBrush x:Key="TextLightBrush" Color="AntiqueWhite"/>
+    </Application.Resources>
+
+    <Application.Styles>
+        <FluentTheme/>
+
+        <Style Selector="FlyoutPresenter.menu">
+			<Setter Property="Background" Value="{DynamicResource PrimaryDark}"></Setter>
+            <Setter Property="BorderBrush" Value="AntiqueWhite"/>
+            <Setter Property="CornerRadius" Value="20"/>
+        </Style>
+        
+        <Style Selector="Button.menuItem">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextLight}"/>
+            <Setter Property="Padding" Value="8,6"/>
+            <Setter Property="Width" Value="150"/>
+            <Setter Property="Template">
+            <ControlTemplate>
+                <Border Background="{TemplateBinding Background}" CornerRadius="6" Padding="{TemplateBinding Padding}">
+                <ContentPresenter Foreground="{TemplateBinding Foreground}"
+                                    Content="{TemplateBinding Content}"
+                                    HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                    VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
+                </Border>
+            </ControlTemplate>
+            </Setter>
+        </Style>
+
+        <Style Selector="Button.menuItem:pointerover">
+          <Setter Property="Foreground" Value="#D2B48C"/>
+          <Setter Property="Background" Value="#333333"/>
+        </Style>
+
+        <Style Selector="Button.logout">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource TextLight}"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextLight}"/>
+            <Setter Property="Width" Value="90"/>
+            <Setter Property="Height" Value="34"/>
+            <Setter Property="Padding" Value="6,4"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Template">
+            <ControlTemplate>
+              <Border Background="{TemplateBinding Background}" CornerRadius="6" Padding="{TemplateBinding Padding}">
+                <ContentPresenter Foreground="{TemplateBinding Foreground}"
+                                  Content="{TemplateBinding Content}"
+                                  HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                  VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
+              </Border>
+            </ControlTemplate>
+          </Setter>
+        </Style>
+
+        <Style Selector="Button.logout:pointerover">
+			<Setter Property="Foreground" Value="#D2B48C"/>
+            <Setter Property="Background" Value="#333333"/>
+        </Style>
+
+        <Style Selector="Border.menuSeparator">
+            <Setter Property="Background" Value="AntiqueWhite"/>
+            <Setter Property="Height" Value="0.5"/>
+            <Setter Property="Margin" Value="6,8"/>
+        </Style>
+
+        <Style Selector="TextBox.Field">
+            <Setter Property="Background" Value="#34343c"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextLightBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="8"/>
+            <Setter Property="CornerRadius" Value="6"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Template">
+            <ControlTemplate>
+                <Border Background="{TemplateBinding Background}"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}"
+                        CornerRadius="{TemplateBinding CornerRadius}"
+                        Padding="{TemplateBinding Padding}">
+                <ScrollViewer Background="Transparent"
+                                Foreground="{TemplateBinding Foreground}">
+                    <TextPresenter x:Name="PART_TextPresenter"
+                                    Background="Transparent"
+                                    Text="{TemplateBinding Text}"/>
+                </ScrollViewer>
+                </Border>
+            </ControlTemplate>
+            </Setter>
+        </Style>
+
+        <Style Selector="TextBox.Field:pointerover, TextBox.Field:focus">
+            <Setter Property="Background" Value="#3f3f4a"/>
+        </Style>
+
+
+        <Style Selector="TextBlock.authLabel">
+            <Setter Property="Foreground" Value="{DynamicResource TextLightBrush}"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Margin" Value="0,0,0,4"/>
+        </Style>
+
+        <Style Selector="Button">
+            <Setter Property="Background" Value="{DynamicResource AccentBrush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryDarkBrush}"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="FontWeight" Value="DemiBold"/>
+            <Setter Property="CornerRadius" Value="6"/>
+            <Setter Property="Padding" Value="8,6"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="HorizontalAlignment" Value="Center"/>
+            <Setter Property="Template">
+            <ControlTemplate>
+                <Border Background="{TemplateBinding Background}"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}"
+                        CornerRadius="{TemplateBinding CornerRadius}"
+                        Padding="{TemplateBinding Padding}">
+                <ContentPresenter Content="{TemplateBinding Content}"
+                                    HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                    VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                    Foreground="{TemplateBinding Foreground}"/>
+                </Border>
+            </ControlTemplate>
+            </Setter>
+        </Style>
+
+        <Style Selector="Button:pointerover">
+            <Setter Property="Background" Value="{DynamicResource HighlightBrush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextLightBrush}"/>
+        </Style>
+
+        <Style Selector="Button.Link">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
+            <Setter Property="Foreground" Value="{DynamicResource AccentBrush}"/>
+            <Setter Property="Padding" Value="4,2"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Template">
+            <ControlTemplate>
+                <Border Background="{TemplateBinding Background}"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}"
+                        Padding="{TemplateBinding Padding}">
+                <ContentPresenter Content="{TemplateBinding Content}"
+                                    HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                    VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                    Foreground="{TemplateBinding Foreground}"/>
+                </Border>
+            </ControlTemplate>
+            </Setter>
+        </Style>
+
+        <Style Selector="Button.Link:pointerover">
+            <Setter Property="Foreground" Value="{DynamicResource HighlightBrush}"/>
+        </Style>
+
+        <Style Selector="DataGrid">
+        <Setter Property="Background" Value="{DynamicResource PrimaryDarkBrush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextLightBrush}"/>
+            <Setter Property="GridLinesVisibility" Value="Horizontal"/>
+            <Setter Property="RowBackground" Value="#34343c"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+        </Style>
+
+        <Style Selector="DataGridRow">
+            <Setter Property="Background" Value="#34343c"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextLightBrush}"/>
+            <Setter Property="Padding" Value="4"/>
+            <Setter Property="Margin" Value="0"/>
+            <Setter Property="FontSize" Value="14"/>
+        </Style>
+
+        <Style Selector="DataGridCell">
+          <Setter Property="Template">
+            <ControlTemplate>
+              <Border Background="Transparent"
+                      BorderBrush="Transparent"
+                      Padding="{TemplateBinding Padding}">
+                <ContentPresenter Content="{TemplateBinding Content}"
+                                  HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                  VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                  Margin="{TemplateBinding Margin}"
+                                  Foreground="{TemplateBinding Foreground}"/>
+              </Border>
+            </ControlTemplate>
+          </Setter>
+        </Style>
+
+        <Style Selector="DataGridRow:pointerover">
+            <Setter Property="Background" Value="#3f3f4a"/>
+        </Style>
+
+        <Style Selector="DataGridRow:selected">
+            <Setter Property="Background" Value="{DynamicResource HighlightBrush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextLightBrush}"/>
+        </Style>
+        <Style Selector="DataGridRow:pointerover">
+            <Setter Property="Background" Value="#3f3f4a"/>
+        </Style>
+
+        <Style Selector="DataGridRow:selected">
+            <Setter Property="Background" Value="{DynamicResource HighlightBrush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextLightBrush}"/>
+        </Style>
+
+        <Style Selector="DataGridColumnHeader">
+            <Setter Property="Background" Value="#34343c"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextLightBrush}"/>
+            <Setter Property="Padding" Value="6,4"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}"/>
+            <Setter Property="BorderThickness" Value="0,0,1,1"/>
+        </Style>
+
+        <Style Selector="DataGridColumnHeader:pointerover">
+            <Setter Property="Background" Value="#3f3f4a"/>
+        </Style>
+
+        <Style Selector="CheckBox">
+            <Setter Property="Foreground" Value="{DynamicResource TextLightBrush}"/>
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <StackPanel Orientation="Horizontal" Spacing="6">
+                    <Border x:Name="Box"
+                            Width="20" Height="20"
+                            CornerRadius="4"
+                            BorderThickness="2"
+                            BorderBrush="{DynamicResource AccentBrush}"
+                            Background="{DynamicResource PrimaryDarkBrush}">
+                        <Path x:Name="CheckMark"
+                            Data="M 4 10 L 8 14 L 16 4"
+                            StrokeThickness="2"
+                            Stroke="{DynamicResource HighlightBrush}"
+                            IsVisible="False"/>
+                    </Border>
+
+                    <ContentPresenter VerticalAlignment="Center"
+                                        Margin="4,0,0,0"
+                                        Content="{TemplateBinding Content}"/>
+                    </StackPanel>
+                </ControlTemplate>
+            </Setter>
+        </Style>
+
+        <Style Selector="CheckBox:checked Border#Box Path#CheckMark">
+          <Setter Property="IsVisible" Value="True"/>
+        </Style>
+
+        <Style Selector="CheckBox:pointerover Border#Box">
+          <Setter Property="BorderBrush" Value="{DynamicResource HighlightBrush}"/>
+        </Style>
+
+
+        <StyleInclude Source="avares://Avalonia.Controls.DataGrid/Themes/Fluent.xaml"/>
+    </Application.Styles>
+</Application>

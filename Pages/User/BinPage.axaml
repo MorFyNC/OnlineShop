@@ -1,0 +1,51 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:local="using:OnlineShop"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="OnlineShop.BinPage">
+<Grid Background="{DynamicResource PrimaryDarkBrush}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <DataGrid x:Name="CartDg"
+                  AutoGenerateColumns="False"
+                  CanUserResizeColumns="True"
+                  CanUserSortColumns="True"
+                  SelectionMode="Single"
+                  Background="{DynamicResource PrimaryDarkBrush}"
+                  Foreground="{DynamicResource TextLight}" x:DataType="local:BinPage" ItemsSource="{Binding CartItems}">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Товар" Binding="{Binding Product.Name}" IsReadOnly="True"/>
+                <DataGridTextColumn Header="Цена" Binding="{Binding Product.Price}" IsReadOnly="True"/>
+                <DataGridTemplateColumn Header="Количество">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <StackPanel Orientation="Horizontal" Spacing="4" HorizontalAlignment="Center">
+                                <Button Content="-" Width="36" Height="36" x:Name="DecreaseBtn" Click="DecreaseBtn_Click"/>
+                                <TextBlock Text="{Binding Quantity}" Width="30" TextAlignment="Center" VerticalAlignment="Center"/>
+                                <Button Content="+" Width="36" Height="36" x:Name="IncreaseBtn" Click="IncreaseBtn_Click"/>
+                            </StackPanel>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+                <DataGridTextColumn Header="Сумма" Binding="{Binding CalculateSum}" IsReadOnly="True"/>
+                <DataGridTemplateColumn Header="Действия">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <Button x:Name="DeleteBtn" Content="Удалить" Click="DeleteBtn_Click" Classes="minimal"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <StackPanel Orientation="Horizontal" Grid.Row="1" HorizontalAlignment="Right" Spacing="12" Margin="0,12,0,0">
+            <TextBlock Text="Общая сумма: " Foreground="{DynamicResource TextLight}" VerticalAlignment="Center"/>
+            <TextBlock x:Name="TotalSumTb" Foreground="{DynamicResource AccentBrush}" FontWeight="Bold" VerticalAlignment="Center"/>
+            <Button Content="Оформить заказ" x:Name="CheckoutBtn" Click="CheckoutBtn_Click"/>
+        </StackPanel>
+    </Grid></UserControl>

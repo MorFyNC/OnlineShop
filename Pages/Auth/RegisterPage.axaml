@@ -1,0 +1,35 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="OnlineShop.RegisterPage"
+             Background="{DynamicResource PrimalDarkBrush}">
+    <StackPanel Margin="40" Spacing="12" HorizontalAlignment="Center" VerticalAlignment="Center">
+
+        <TextBlock Text="Регистрация" Classes="header" HorizontalAlignment="Center" FontSize="24" FontWeight="Bold" Foreground="{DynamicResource TextLightBrush}"/>
+        
+        <StackPanel Grid.Row="1" Spacing="4">
+            <TextBlock Classes="authLabel" Text="Логин" HorizontalAlignment="Center"></TextBlock>
+            <TextBox Name="LoginTb" Classes="Field"/>
+        </StackPanel>
+    
+        <StackPanel Grid.Row="1" Spacing="4">
+            <TextBlock Classes="authLabel" Text="ФИО" HorizontalAlignment="Center"></TextBlock>
+            <TextBox Name="FullnameTb" Classes="Field"/>
+        </StackPanel>
+        
+        <StackPanel Grid.Row="1" Spacing="4">
+            <TextBlock Classes="authLabel" Text="Пароль" HorizontalAlignment="Center"></TextBlock>
+            <TextBox Name="PasswordTb" Classes="Field" PasswordChar="*"/>
+        </StackPanel>
+
+        <Button Content="Зарегистрироваться" Click="RegisterBtn_Click"/>
+
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="4">
+            <TextBlock Text="Уже есть аккаунт?" Foreground="{DynamicResource TextLightBrush}" VerticalAlignment="Center"/>
+            <Button Classes="Link" Content="Войти" Click="Login_Click"/>
+        </StackPanel>
+
+    </StackPanel>
+</UserControl>

@@ -1,0 +1,34 @@
+﻿<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="400" d:DesignHeight="500"
+        x:Class="OnlineShop.ProductAddEditWindow"
+        Title="Создание/изменение продукта"
+        Width="400" Height="500"
+        Background="{DynamicResource PrimaryDarkBrush}"
+        WindowStartupLocation="CenterScreen">
+    <StackPanel Margin="20" Spacing="12">
+
+        <TextBlock Text="Добавить/Изменить продукт" Foreground="{DynamicResource TextLight}"
+                   Classes="header"
+                   HorizontalAlignment="Center"/>
+
+        <TextBlock Text="Название" Foreground="{DynamicResource TextLightBrush}"/>
+        <TextBox Name="NameTb" Classes="Field"/>
+
+        <TextBlock Text="Описание" Foreground="{DynamicResource TextLightBrush}"/>
+        <TextBox Name="DescriptionTb" Classes="Field"/>
+        
+        <TextBlock Text="Цена" Foreground="{DynamicResource TextLightBrush}"/>
+        <NumericUpDown Name="PriceNum" Value="0.00" Classes="Field"/>
+
+        <TextBlock Text="Категория" Foreground="{DynamicResource TextLightBrush}"/>
+        <ComboBox Width="360" Name="CategoryCb" Classes="Field"/>
+
+        <Button Content="Ок" Width="200" HorizontalAlignment="Center" x:Name="OkBtn" Click="OkBtn_Click"/>
+
+        <Button Content="Отмена" Width="200" HorizontalAlignment="Center" x:Name="CancelBtn" Click="CancelBtn_Click"/>
+
+    </StackPanel>
+</Window>
